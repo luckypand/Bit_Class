@@ -1,31 +1,43 @@
 #pragma once
+
 #include<iostream>
-#include<stdio.h>
-#include<stdlib.h>
-#include<assert.h>
-#include<stdbool.h>
+using namespace std;
 
-typedef int _LTDataType;
-typedef struct ListNode
+class _Date
 {
-	struct ListNode* next;
-	struct ListNode* prev;
-	_LTDataType data;
-}_LTNode;
+public:
+	int GetMonthDay(int year, int month);
+	_Date(int year = 1, int month = 1, int day = 1);
+	void Print() const;
 
-_LTNode* _LTInit();                                //初始化
-void _LTPrint(_LTNode* phead);                     //打印
+	bool operator<(const _Date& d);
+	bool operator==(const _Date& d);
+	bool operator<=(const _Date& d);
+	bool operator>(const _Date& d);
+	bool operator>=(const _Date& d);
+	bool operator!=(const _Date& d);
 
-bool _LTEmpty(_LTNode* phead);                     //判空
-void _LTPushBack(_LTNode* phead, _LTDataType x);
-void _LTPushFront(_LTNode* phead, _LTDataType x);
-void _LTPopBack(_LTNode* phead);
-void _LTPopFront(_LTNode* phead);
+	_Date& operator+=(int day);
+	_Date operator+(int day);
+	_Date& operator-=(int day);
+	_Date operator-(int day);
 
-_LTNode* _LTFind(_LTNode* phead, _LTDataType x);
+	// 函数重载
+	// 运算符重载
+	// ++d1 -> d1.operator++()
+	_Date& operator++();
 
-// 在pos之前插入
-void _LTInsert(_LTNode* pos, _LTDataType x);
-// 删除pos位置的值
-void _LTErase(_LTNode* pos);
-void _LTDestroy(_LTNode* phead);
+	// d1++ -> d1.operator++(0)
+	// 加一个int参数，进行占位，跟前置++构成函数重载进行区分
+	// 本质后置++调用，编译器进行特殊处理
+	_Date operator++(int);
+
+	_Date& operator--();
+	_Date operator--(int);
+
+	int operator-(const _Date& d);
+private:
+	int _year;
+	int _month;
+	int _day;
+};

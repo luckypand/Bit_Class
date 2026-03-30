@@ -226,7 +226,6 @@ void LevelOrder(_BTNode* root)
             {
                 BTQueuePush(&q,front->right);  
             }                  
-
         }
         LevelSize = BTQueueSize(&q);
         cout << "BTree floor [" << ++Level << "] is :" << endl;

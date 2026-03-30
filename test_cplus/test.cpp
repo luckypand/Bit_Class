@@ -1,26 +1,34 @@
 #include <iostream>
+#include <vector>
+#include <string>
 using namespace std;
 
-class sum
-{
+class Solution {
 public:
-    sum()
-    {
-        _ret += _i;
-        _i++;
-    }
+    vector<int> plusOne(vector<int>& digits) {
+        int n = digits.size();
 
-private:
-    static int _i;
-    static int _ret;
+        for(int i = n - 1;i >= 0;i--)  //从末向前
+        {
+            if(9 != digits[i]) //非全9 和 不带9共享一个逻辑
+            {
+                digits[i]++;
+                return digits;
+            }
+            else  
+            {
+                digits[i] = 0;
+            }
+        }
+
+        digits.reserve(n + 1);
+        digits[0] = 1;
+
+        return digits;
+    }
 };
 
-int sum::_i = 0;
-int sum::_ret = 0;
-
-
-int main()
-{
+int main() {
 
     cin.get();
 }
